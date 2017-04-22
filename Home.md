@@ -8,10 +8,9 @@ Well, The Desk Monitoring Device started off as a pilot project to getting start
 ## Technical Details of the Project and How it Works.
 Imagine any Arduino based Projects as building stuff with LEGO. Stacking or connecting different components, shields, sensors is how it works.
 ### Component Description
-An Arduino Nano is a microcontroller with some limited ram/memory n stuff, and can be programmed with arduino sketches using the Arduino IDE.
-An Ultrasonic HC-SR04 Sensor is used to Measure Distance / Range, 
-basically works like the Submarine's SONAR thing!
-An nRF24L01 is a WiFi like Transceiver chip, except for the fact that it can't connect to the wifi by itself. It's only used to Transmit / Receive data from one nRF to another nRF module. 
+* An Arduino Nano is a microcontroller and can be programmed with arduino sketches using the Arduino IDE.
+* An Ultrasonic HC-SR04 Sensor is used to Measure Distance / Range,  basically works like the Submarine's SONAR thing!
+* An nRF24L01 is a WiFi like Transceiver chip, except for the fact that it can't connect to the wifi by itself. It's only used to Transmit / Receive data from one nRF to another nRF module. 
 Basically, remember walkie talkies? somewhat similar to that.
 
 #### Node 1: The Transmitting Node A.K.A The Main Desk Monitor Device
@@ -23,7 +22,7 @@ This Node works by getting the Ultrasonic sensor's distance measured within a sp
 The Receiving Node is made up of an Arduino Nano and an nRF24L01. This node just receives the "Desk Status" and displays it on the Serial/Console Monitor.
 The receiving Node is connected to a gateway for further processing and transforming data to be stored to a Database.
 
-#### The Gateway A.K.A our Raspberry Pi 
+#### The Raspberry Pi A.K.A our Gateway
 The Gateway acts as an interpreter. It has the Receiving Node (Node 2) connected to one of it's USB ports.
 A Python program interprets this receiver's data through Serial/Console and further makes connection and stores the "Desk Data" to Google Firebase (No-SQL Database).
 
